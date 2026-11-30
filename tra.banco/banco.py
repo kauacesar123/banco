@@ -7,7 +7,7 @@ NUM_GUICHES = 3 # guichês A, B e C
 
 
 def cliente_chegou():
-    
+   #saber se o cliente chegou de uma maneira mais natural. 
     return random.randrange(30) == 0
     # = A random(30) = 0
 
