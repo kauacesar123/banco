@@ -13,8 +13,7 @@ def cliente_chegou():
 
 
 def transacao():
-    """ Programa 6.13: devolve o tempo (em segundos) da transação
-    escolhida aleatoriamente pelo cliente. """
+   #Saber o que o cliente vai fazer de uma maneira mais natural = cliente_chegou()
 
     codigo = random.randrange(3)
     if codigo == 0:
@@ -25,13 +24,8 @@ def transacao():
         return 120  # pagament
 
 
-def simular(fim=FIM, num_guiches=NUM_GUICHES,
-            cliente_chegou=cliente_chegou, transacao=transacao):
-    """ Figura 6.14: executa a simulação e devolve uma tupla
-    (total de clientes atendidos, tempo total de espera em minutos).
-
-    As funções cliente_chegou e transacao podem ser trocadas
-    (útil nos testes, para tornar a simulação previsível). """
+def simular(fim=FIM, num_guiches=NUM_GUICHES, cliente_chegou=cliente_chegou, transacao=transacao):
+    
 
     c = 0      # cronômetro
     t = 0      # total de clientes
@@ -43,37 +37,42 @@ def simular(fim=FIM, num_guiches=NUM_GUICHES,
     # mas quem já está na fila ainda é atendido.
     while c < fim or not fila.vazia():
 
-        # a) se um cliente chegou, então entra na fila
+        
         if c < fim and cliente_chegou():
             fila.enfileirar(c)
+           # se um cliente chegou, então entra na fila
 
-        # b) guichês livres chamam o próximo da fila
+        
         for i in range(num_guiches):
+           # guichês livres chamam o próximo da fila
             if guiches[i] == 0 and not fila.vazia():
-                e += (c - fila.desenfileirar()) / 60  # tempo em minutos
+                e += (c - fila.desenfileirar()) / 60 
+               #total de espera += (cronômetro - chamar o próximo) ) / 60
                 guiches[i] = transacao()
                 t += 1
 
-        # c) decrementa o tempo de uso de cada guichê ocupado
+       
         for i in range(num_guiches):
+            # decrementa o tempo de uso de cada guichê ocupado
             if guiches[i] > 0:
                 guiches[i] -= 1
 
-        # d) incrementa o cronômetro
+        
         c += 1
 
     return t, e
 
 
 def espera_media(total_clientes, espera_total):
-    """ Tempo médio de espera, em minutos, por cliente """
+ #tempo médio que cada cliente esperou na fila até ser chamado.
     if total_clientes == 0:
         return 0.0
     return espera_total / total_clientes
 
 
 if __name__ == "__main__":
-    random.seed()  # equivale ao randomize do Turbo Pascal
+   #é apenas para ter um teste diferente
+    random.seed()  # Embaralha o sorteio, equivale ao randomize do Turbo Pascal 
     t, e = simular()
     print(f"Clientes atendidos: {t}")
     print(f"Tempo médio de espera: {espera_media(t, e):.2f} minutos")
