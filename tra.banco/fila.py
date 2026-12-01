@@ -15,10 +15,10 @@ class Fila:
             #se a fila está vazia ele e o primeiro e o ultimo
             self._primeiro = novo_no
             self._ultimo = novo_no
-            else:
-                self._ultimo.proximo = novo_no #o último da fila agora tem alguém atrás dele
-                self._ultimo = novo_no
-            self._tamanho += 1
+        else:
+            self._ultimo.proximo = novo_no #o último da fila agora tem alguém atrás dele
+            self._ultimo = novo_no
+        self._tamanho += 1
 
     def desenfileirar(self):
         #mandar o cliente para ser atendido
